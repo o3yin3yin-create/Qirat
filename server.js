@@ -56,7 +56,7 @@ app.use((req, res, next) => {
 });
 
 let db;
-const isPg = !!process.env.DATABASE_URL;
+const isPg = !!(process.env.DATABASE_URL && /^postgres(ql)?:\/\//i.test(process.env.DATABASE_URL.trim()));
 
 if (isPg) {
     const { Pool } = require('pg');
@@ -1040,8 +1040,8 @@ app.post('/api/admin/users/reset-password', authenticateAdmin, (req, res) => {
 
 // Start server (only if not running on Vercel)
 if (!process.env.VERCEL) {
-    app.listen(PORT, () => {
-        console.log(`Server is running on http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Server is running on http://0.0.0.0:${PORT}`);
     });
 }
 
